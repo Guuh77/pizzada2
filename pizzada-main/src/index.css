@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme Variables - Sharp & Brutalist */
+:root[data-theme="neon"] {
+    --color-background: #09090B; /* Deep black/zinc */
+    --color-card: #18181B; /* Dark gray for stark contrast */
+    --color-primary: #FF3333; /* Pure aggressive red */
+    --color-primary-hover: #CC0000;
+    --color-secondary: #FF6600; /* Pure orange */
+    --color-secondary-hover: #CC5200;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #A1A1AA;
+    --color-border: #3F3F46;
+    --color-btn-text: #FFFFFF;
+    --shadow-neon-primary: 0px 4px 0px 0px #FF3333; /* Brutal block shadow instead of blur */
+    --shadow-neon-secondary: 0px 4px 0px 0px #FF6600;
+}
+
+:root[data-theme="classic"] {
+    --color-background: #FAFAFA;
+    --color-card: #FFFFFF;
+    --color-primary: #000000;
+    --color-primary-hover: #333333;
+    --color-secondary: #E5E7EB;
+    --color-secondary-hover: #D1D5DB;
+    --color-text-primary: #000000;
+    --color-text-secondary: #52525B;
+    --color-border: #000000;
+    --color-btn-text: #FFFFFF;
+    --shadow-neon-primary: 4px 4px 0px 0px #000000;
+    --shadow-neon-secondary: 4px 4px 0px 0px #000000;
+}
+
+:root[data-theme="dark"] {
+    --color-background: #000000;
+    --color-card: #111111;
+    --color-primary: #FFFFFF;
+    --color-primary-hover: #E5E5E5;
+    --color-secondary: #333333;
+    --color-secondary-hover: #555555;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #888888;
+    --color-border: #333333;
+    --color-btn-text: #000000;
+    --shadow-neon-primary: -4px 4px 0px 0px #FFFFFF;
+    --shadow-neon-secondary: -4px 4px 0px 0px #333333;
+}
+
+:root[data-theme="christmas"] {
+    --color-background: #0B1026;
+    --color-card: #11182A;
+    --color-primary: #D42426;
+    --color-primary-hover: #B01E20;
+    --color-secondary: #165B33;
+    --color-secondary-hover: #0F4224;
+    --color-text-primary: #F8FAFC;
+    --color-text-secondary: #CBD5E1;
+    --color-border: #D42426;
+    --color-btn-text: #FFFFFF;
+    --shadow-neon-primary: 4px 4px 0px 0px #D42426;
+    --shadow-neon-secondary: 4px 4px 0px 0px #165B33;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-background);
+        color: var(--color-text-primary);
+        font-family: 'Outfit', sans-serif;
+        @apply overflow-x-hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0s, color 0s; 
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+}
+
+@layer components {
+    .btn-primary {
+        color: var(--color-btn-text);
+        @apply bg-primary hover:bg-primary-hover font-bold py-3 px-8 rounded-none transition-transform duration-75 border border-border-color focus:outline-none focus:ring-0 disabled:opacity-50 disabled:cursor-not-allowed;
+        box-shadow: var(--shadow-neon-primary);
+    }
+    .btn-primary:active {
+        box-shadow: 0px 0px 0px 0px transparent;
+        transform: translate(0px, 4px) !important;
+    }
+
+    .btn-secondary {
+        color: var(--color-btn-text);
+        @apply bg-secondary hover:bg-secondary-hover font-bold py-3 px-8 rounded-none transition-transform duration-75 border border-border-color focus:outline-none focus:ring-0 disabled:opacity-50 disabled:cursor-not-allowed;
+        box-shadow: var(--shadow-neon-secondary);
+    }
+    .btn-secondary:active {
+        box-shadow: 0px 0px 0px 0px transparent;
+        transform: translate(0px, 4px) !important;
+    }
+
+    .btn-outline {
+        @apply border border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-8 rounded-none transition-transform duration-75 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+        box-shadow: 4px 4px 0px 0px var(--color-primary);
+    }
+    .btn-outline:active {
+        box-shadow: 0px 0px 0px 0px transparent;
+        transform: translate(4px, 4px) !important;
+    }
+
+    /* Solid Stark Card, No Glassmorphism */
+    .card {
+        @apply bg-card border border-border-color p-8 relative overflow-hidden rounded-none;
+    }
+
+    /* Solid Input */
+    .input {
+        @apply w-full px-4 py-3 border-b-2 border-border-color bg-background text-text-primary focus:border-primary focus:outline-none transition-colors duration-200 rounded-none font-medium;
+    }
+
+    .input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.5;
+    }
+
+    .label {
+        @apply block text-[10px] tracking-[0.2em] font-black text-text-secondary mb-2 uppercase;
+    }
+}
+
+/* Custom Scrollbar - Blocky */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-background border-l border-border-color;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-none;
+}
